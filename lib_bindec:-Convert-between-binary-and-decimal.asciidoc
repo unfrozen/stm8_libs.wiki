@@ -1,0 +1,18 @@
+These are lightweight and fast functions I wrote with inline assembly. They can be handy when you want to display numbers, but don't need all the features of printf(). This also has a tiny 8-bit binary to ASCII hex function.
+
+void bin16_dec(short, char *);  /* Convert 16 bit unsigned binary to 5 digit decimal, terminate with zero */
+
+void bin32_dec(long, char *); /* Convert 32 bit unsigned binary to 10 digit decimal, terminate with zero */
+
+void bin8_dec2(char, char *); /* Convert 8 bit unsigned binary to 2 digit decimal, terminate with zero */
+
+char *decimal_rlz(char *, char); /* Trim leading zeroes from decimal buffer, returns first non-zero digit */
+
+void bin8_hex(char, char *); /* Convert binary byte to hex, terminate with zero */
+
+int dec_bin16(char *); /* Convert ASCII decimal digits to 16-bit binary, Stops on first non-decimal character */
+
+int dec_bin16s(char *); /* Convert ASCII decimal digits to 16-bit binary. Digits may be preceded with sign. */
+
+
+I find it interesting that STM8 does not have the DAA instruction, but it does have two nifty divide instructions. That makes the 16-bit conversion very easy. If you are wondering about the 32-bit code, I found that it was better to do the DAA _before_ multiplying by two, in the left shifts following. Since the correction is no longer the usual 0x06 or 0x60, but only half that, the DAA cannot cause carry or half-carry and is safe for the left shifts. The 32-bit conversion does eat a lot of cycles, but "if you need it, you need it." I thought about also having a 24-bit version, but those extra eight loops probably won't add up to much in the big picture.
