@@ -1,6 +1,6 @@
 This library gives a command line interface to your project. It receives keys from your input device and handles backspace. This is more involved than most, so I will describe the functions and follow up with sample code.
 
-This code does its job, but I am not quite ready to call it "complete". I think it would be nice to have command auto-completion, for example. The help system could be better. But this is going into a tiny memory device. So I am adding new features right now.
+This code does its job, but I am not quite ready to call it "complete". I think it would be nice to have command auto-completion, for example. The help system could be better. But this is going into a tiny memory device. So I am not adding new features right now.
 ```c
 void cli_init(COMMAND_CTX *);
 char cli_poll(void); /* Poll UART for command characters.  out: non-zero = line is ready */
