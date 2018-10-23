@@ -8,3 +8,5 @@ My philosophy is that main program code SHOULD NOT use inline assembly. It would
 I want the libraries to be easy to use. Just add #include "lib_xxxx.h" and don't worry about interrupts. Initialization is with a function called xxxx_init(). Options are described in the .h file. Generally, configuration settings go in the .h file so that the C source file avoids changes if possible.
 
 I use both the stm8s103 and stm8s105 chips, so I have a main libs/ directory with -DSTM8103 to compile for the -103. And I have a separate libs_105/ directory full of symlinks to the main libs/ directory and they compile with -DSTM8105. It works for me.
+
+I have some test and example code for the libraries in [stm8_tests](https://github.com/unfrozen/stm8_tests).
