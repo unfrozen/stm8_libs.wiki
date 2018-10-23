@@ -1,6 +1,6 @@
 The MAX7219 display driver can handle 64 LED segments or dots. It is easy to connect them together to form larger displays. There are many 8 digit 7-segment LED modules on eBay for less than two dollars each. And there are modules with 4 of the 8x8 displays (8 x 32 dots) for less than five dollars each. For testing, I connected three of the 7-segment modules together to form a chain. For the dot matrix displays, I connected two of the 4-chip modules together to make a 8x64 dot display. Either way, you only need to use three data pins, 5V, and ground for any number of units.
 
-This library starts with m7219_init() taking the type of display and the number of MAX7219 devices. The type can be 7-segments, dot matrix with a provided font, or purely grahpic (you supply the dot data directly.) 
+This library starts with m7219_init() taking the type of display and the number of MAX7219 devices. The type can be 7-segments, dot matrix with a provided font, or purely graphic (you supply the dot data directly.) 
 
 For 7-segment and dot matrix with font, you supply ASCII characters or strings and the library converts them into the correct segments or dots. You can set the overall brightness. For the dot matrix type, you can use a "marquee" mode to make your message move across the display. The 7-segment display can handle the ASCII digits (of course), space, hyphen, and the letters "ABCDEFHJLOPSU". 
 ```c
