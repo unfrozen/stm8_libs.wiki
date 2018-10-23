@@ -2,6 +2,9 @@ These boards are an easy way to get an 8 digit display and a keypad in a cheap a
 
 To use this library, include the header file "lib_tm1638.h" with your #include files and call tm1638_init(mode) with either TM1638_8 or TM1638_16 for the board you have.
 
+![8 key keypad](http://www.hodges.org/rh/stm8/lib_tm1638/tm1638_8.jpeg)
+![16 key keypad](http://www.hodges.org/rh/stm8/lib_tm1638/tm1638_16.jpeg)
+
 Use tm1638_putc(char) to send a single char to the display or tm1638_puts(string) to send a string. For the decimal point, set bit-7 if you are sending one char at a time. For strings, just put the decimal place where you want it to appear.
 ```c
 tm1638_putc(char); /* send one char */
