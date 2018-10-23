@@ -1,5 +1,12 @@
 The MAX7219 display driver can handle 64 LED segments or dots. It is easy to connect them together to form larger displays. There are many 8 digit 7-segment LED modules on eBay for less than two dollars each. And there are modules with 4 of the 8x8 displays (8 x 32 dots) for less than five dollars each. For testing, I connected three of the 7-segment modules together to form a chain. For the dot matrix displays, I connected two of the 4-chip modules together to make a 8x64 dot display. Either way, you only need to use three data pins, 5V, and ground for any number of units.
 
+<table><tr><td>
+<a href="https://www.ebay.com/itm/Hot-Red-MAX7219-8-Digit-for-Arduino-SPI-Control-LED-Display-Module-Digital-Tube-/263460001999">
+<img src="http://www.hodges.org/rh/stm8/max7219_7seg.jpeg"><b><h2>8 digits, 7-segment</h2></a></td>
+<td><a href="https://www.ebay.com/itm/1pcs-MAX7219-Dot-Matrix-Module-For-Arduino-Microcontroller-4-In-One-Display/183458085518">
+<img src="http://www.hodges.org/rh/stm8/max7219_dots.jpeg"><br><h2>8 dots x 32</h2></a></td>
+</tr></table>
+
 This library starts with m7219_init() taking the type of display and the number of MAX7219 devices. The type can be 7-segments, dot matrix with a provided font, or purely graphic (you supply the dot data directly.) 
 
 For 7-segment and dot matrix with font, you supply ASCII characters or strings and the library converts them into the correct segments or dots. You can set the overall brightness. For the dot matrix type, you can use a "marquee" mode to make your message move across the display. The 7-segment display can handle the ASCII digits (of course), space, hyphen, and the letters "ABCDEFHJLOPSU". 
