@@ -5,6 +5,8 @@ void keypad_poll(void); /* Poll for keypad status, call every millisecond */
 char keypad_getc(void); /* Get key from keypad. Key or zero (bit-7 set for key release) */
 void keypad_kmap(char *); /* Install keypad map */
 ```
+![Keypad front](http://www.hodges.org/rh/stm8/lib_keypad/keypad1.jpeg)
+<br>
 Here is some sample code:
 ```c
 #include "lib_keypad.h"
