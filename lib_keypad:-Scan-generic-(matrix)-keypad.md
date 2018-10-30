@@ -5,15 +5,18 @@ void keypad_poll(void); /* Poll for keypad status, call every millisecond */
 char keypad_getc(void); /* Get key from keypad. Key or zero (bit-7 set for key release) */
 void keypad_kmap(char *); /* Install keypad map */
 ```
-![Keypad front](http://www.hodges.org/rh/stm8/lib_keypad/keypad1.jpeg)
+Here is the stm8s103 with a keypad I bought on ebay. It has the header already on the ribbon cable
+and self-adhesive on the back (but not very sticky). I bought two for 78 cents each.
 <br>
-Here is some sample code:
+![Keypad front](http://www.hodges.org/rh/stm8/lib_keypad/keypad2_sm.jpeg)
+<br>
+Here is some sample code for the keypad shown above:
 ```c
 #include "lib_keypad.h"
 
-/* Columns are D3, D2, D1, C7 */
+/* Rows are D3, D2, D1, C7 */
 
-const KP_PIN cfg_cols[] = {
+const KP_PIN cfg_rows[] = {
     { &PD_ODR, 0x08},
     { &PD_ODR, 0x04},
     { &PD_ODR, 0x02},
@@ -21,17 +24,17 @@ const KP_PIN cfg_cols[] = {
     { (void *) 0, 0}
 };
 
-/* Rows are C6, C5, C4, C3 */
+/* Columns are C6, C5, C4, C3 */
 
-const KP_PIN cfg_rows[] = {
+const KP_PIN cfg_cols[] = {
     { &PC_ODR, 0x40},
     { &PC_ODR, 0x20},
     { &PC_ODR, 0x10},
     { &PC_ODR, 0x08},
     { (void *) 0, 0}
 };
-/*  Keymap is Digits plus Cancel, Left, Enter, Up, Down, Right */
-static char key_map[] = "147C2580369LEUDR";
+/*  Keymap is Digits plus * # A B C D */
+static char key_map[] = "147*2580369#ABCD";
 
 int main()
 {
