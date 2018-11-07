@@ -1,4 +1,4 @@
-This library comes out of my LCD library, where the LCD controller needed delays during setup and also between data bytes. It really should be shared as a separate library so the code is not copied everywhere. I have not yet removed the code from lib_lcd, but soon... (I will have to re-test a lot of modules.)
+This code comes out of my LCD library, where the LCD controller needed delays during setup and also between data bytes. It really should be shared as a separate library so the code is not copied everywhere. I have not yet removed the code from lib_lcd, but soon... (I will have to re-test a lot of modules.)
 ```c
 void delay_500ns(void);         /* 500 microseconds */
 void delay_usecs(char);         /* 1 to 255 microseconds */
