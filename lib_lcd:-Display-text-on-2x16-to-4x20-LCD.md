@@ -14,3 +14,5 @@ On the LCD, pin 5 is R/*W. To save a pin, wire this low. Pin 3 is contrast. Conn
 60 ohms         12.5 ma
 220 ohms         6.6 ma         still bright enough, easy to read
 ```
+
+ERRATA: I found that the timing in ```delay_usecs()``` is too short (needs a ```nop``` to get 4 cycles). I have fixed this in ```lib_delay.c``` but not here yet. I plan to fix this when I have time to test on all my LCD modules.
