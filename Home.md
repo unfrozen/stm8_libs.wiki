@@ -9,6 +9,8 @@ I want the libraries to be easy to use. Just add ```#include "lib_xxxx.h"``` and
 
 Also, I want the library functions to be easily used WITHOUT needing to look up details in the data sheet.
 
+For keypads and displays, I want everything to be ASCII chars and strings. So you give a key map for your keypad and the library gives you whatever ASCII chars you want. An LCD, an LED 7-segment display, and an LED dot matrix all accept ASCII chars and strings. So changing or adding displays is very easy.
+
 I use both the stm8s103 and stm8s105 chips, so I have a main libs/ directory with -DSTM8103 to compile for the -103. And I have a separate libs_105/ directory full of symlinks to the main libs/ directory and they compile with -DSTM8105. It works for me.
 
 I have some test and example code for the libraries in [stm8_tests](https://github.com/unfrozen/stm8_tests).
