@@ -1,7 +1,13 @@
 This library gives you easy control of the TM1637 4-digit LED module. These are very cheap on eBay. I just bought five for 81 cents each. Like my other LED libraries, you get the decimal digits, many alphabetic characters, space, hyphen, and underscore.
-
-Just add `#include "lib_tm1637.h"` to your other headers, initialize with `tm1637_init()`, and you can start sending ASCII digits or characters using `tm1637_putc(char)` and `tm1637_puts(string)`. Use `tm1637_curs(char)` to set the current position. You can use `tm1637_blink(char)` to make the display blink at N * 1/100 second (10mS to 2.55 seconds).
-
+```c
+#include "lib_tm1637.h"
+void tm1637_init(void); /* initialize controller */
+void tm1637_putc(char); /* send digit or character to display */
+void tm1637_puts(char *); /* send string to display */
+void tm1637_curs(char); /* set cursor position */
+void tm1637_blink(char); /* make display blink N * 1/100 second (10mS to 2.55 seconds), zero for normal. */
+void tm1637_colon(char); /* turn colon on or off */
+```
 ![digits and colon](http://www.hodges.org/rh/stm8/lib_graphic/2422.jpeg)
 ![text](http://www.hodges.org/rh/stm8/lib_graphic/cola.jpeg)
 
