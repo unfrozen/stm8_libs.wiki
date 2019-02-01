@@ -2,6 +2,9 @@ This library gives you easy control of the TM1637 4-digit LED module. These are 
 
 Just add `#include "lib_tm1637.h"` to your other headers, initialize with `tm1637_init()`, and you can start sending ASCII digits or characters using `tm1637_putc(char)` and `tm1637_puts(string)`. Use `tm1637_curs(char)` to set the current position. You can use `tm1637_blink(char)` to make the display blink at N * 1/100 second (10mS to 2.55 seconds).
 
+![digits and colon](http://www.hodges.org/rh/stm8/lib_graphic/2422.jpeg)
+![text](http://www.hodges.org/rh/stm8/lib_graphic/cola.jpeg)
+
 This module does not have decimal points, but a colon in the middle. If your string has a colon after the first two chars, the library will turn it on for you. If your string does not have a colon, it will turn off. You can also control with `tm1637_colon(val)`. For example, you might write the clock string "12:05" and clear the colon half a second later to get a blinking effect.
 
 You can use the example/test program test_tm1637.c as a starting point to create your own project.
