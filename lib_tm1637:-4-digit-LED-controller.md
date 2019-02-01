@@ -16,4 +16,4 @@ This module does not have decimal points, but a colon in the middle. If your str
 You can use the example/test program test_tm1637.c as a starting point to create your own project.
 [Example code](https://github.com/unfrozen/stm8_tests)
 
-IMPORTANT: Remove capacitor C4 from the back of the module. It interferes with the data signal. I also recommend that you add a 10K resistor to pull up data on your STM8 board.
+IMPORTANT: Remove capacitor C4 from the back of the module. It interferes with the data signal. I measured 5.3k from Vcc to data and 9.6k from Vcc to clock, so you probably don't need pullups.
