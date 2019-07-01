@@ -10,6 +10,14 @@ Call board_init(0) as the first in your main(). This will set up the internal os
 
 Call board_led() to turn the LED on or off. Zero turns it off, non-zero turns it on.
 
+Here is the complete setup for a motor controller I am working on. The TM1638 is a display with keypad, and the UART is for possible future event logging.
+```c
+    board_init(0);
+    clock_init(timer_ms, timer_10);
+    tm1638_init(TM1638_8);	/* uses D1, D2, and D3 */
+    pwm_init(PWM_DUTY, PWM_C3);	/* using A3 (pin 10) for PWM */
+    uart_init(BAUD_115200);	/* uses D5/TX and D4/RX */
+```
 If other very cheap boards show up on eBay, I will buy them and add support through this library
 
 Note that the conditionals expect -DSTM103 or -DSTM105 when compiling.
