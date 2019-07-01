@@ -20,4 +20,4 @@ Here is the complete setup for a motor controller I am working on. The TM1638 is
 ```
 If other very cheap boards show up on eBay, I will buy them and add support through this library
 
-Note that the conditionals expect -DSTM103 or -DSTM105 when compiling.
+Note that the conditionals expect -DSTM8103 or -DSTM8105 when compiling. This is in the Makefile.
