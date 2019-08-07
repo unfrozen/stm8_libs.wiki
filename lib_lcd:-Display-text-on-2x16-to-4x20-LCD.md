@@ -4,6 +4,8 @@ void lcd_init(void);
 void lcd_curs(char, char); /* Set LCD cursor position. in: line (0-3), column (0-19) */
 void lcd_putc(char); /* Write character to LCD */
 void lcd_puts(char *); /* Write string to LCD (zero terminated) */
+void lcd_clear(void); /* Clear the display */
+void lcd_mode(void); /* Set the display on/off and cursor modes */
 ```
 To save output pins, I use the 4-bit data mode and just assume that 500 microseconds is enough for a data write operation. The STM8S103 has pins C4 to C7 conveniently available, so I chose those for the data lines. I hate convoluting data lines. C3 is the RS (command vs. data) and is very easy to set or clear when writing a command or data. If you are using the stm8s105, note that pins C1 and C2 are over-written. I suggest that you use those pins as inputs. The compiler output will warn you about this.
 
