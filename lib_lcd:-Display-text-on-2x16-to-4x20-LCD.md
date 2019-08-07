@@ -1,4 +1,4 @@
-This library is written for LCDs with the Hitachi HD44780 (or equivalent). That should include most of the cheap ones on eBay from 2x16 to 4x20. Note that since the library does not know the size of your LCD, you may need to clear the display yourself.
+This library is written for LCDs with the Hitachi HD44780 (or equivalent). That should include most of the cheap ones on eBay from 2x16 to 4x20. 
 ```c
 void lcd_init(void);
 void lcd_curs(char, char); /* Set LCD cursor position. in: line (0-3), column (0-19) */
