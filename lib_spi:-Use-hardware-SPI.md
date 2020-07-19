@@ -1,6 +1,9 @@
 This library makes it easier to use the hardware SPI, and use multiple devices with different SPI configurations. Each SPI configuration has its own SPI context, and the library changes SPI settings as needed. NOTE that you may need to change the SPI configuration before you assert the SPI device's *enable pin. You can use ```c spi_config(SPI_CTX *ctx); ``` to do this.
 
 Set up the SPI context, set the TX and/or RX buffer pointers, and call spi_init(SPI_CTX *ctx). To do an SPI transaction, set the tx_count and rx_count to zero or the number of bytes to send or receive. Then call spi_start(SPI_CTX *ctx), a non-blocking function that returns immediately. You can use spi_wait(SPI_CTX *ctx) to wait for the end of the transaction. Be sure to wait before de-asserting the SPI *enable pin.
+
+You can see the SPI text and example code here:
+https://github.com/unfrozen/stm8_tests/blob/master/test_spi.c
 ```c
 /*
  *  SPI context
